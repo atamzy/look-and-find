@@ -1,0 +1,633 @@
+/* ==========================================================================
+   LOOK & FIND  |  css/components.css
+   --------------------------------------------------------------------------
+   PURPOSE : Reusable interface pieces shared by every page.
+   CONTENTS:  1. Logo                      11. Navigation lists (sidebar/drawer)
+              2. Buttons                   12. Dark-mode switch
+              3. Form inputs               13. Discovery panel (right column)
+              4. Avatar                    14. Mobile top bar
+              5. Badge                     15. Mobile bottom navigation
+              6. Underline tabs            16. Slide-in drawer
+              7. Post card                 17. Floating create button
+              8. Status chips              18. Toast messages
+              9. Empty state
+             10. Composer (desktop)
+             19. Section heading   21. Report form   22. My items list
+             20. Modal dialogs     23. Reposts and link buttons
+                                   24. Post details page
+                                   25. Comments   26. Share dialog
+                                   27. Notifications
+                                   28. Search page
+                                   29. Profile links, tags, mentions
+                                   30. Replies and comment likes
+                                   31. Claims   32. Report button
+                                   33. Browse chips, settings rows
+   ========================================================================== */
+
+
+/* 1. LOGO -------------------------------------------------------------------- */
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 600; letter-spacing: -.02em; color: var(--ink);
+}
+.logo-mark {
+  width: 36px; height: 36px; border-radius: 12px;
+  background: var(--lime); color: var(--on-lime);
+  display: grid; place-items: center;
+}
+.logo-mark svg.lucide { width: 20px; height: 20px; stroke-width: 2.2; }
+
+
+/* 2. BUTTONS ------------------------------------------------------------------
+   .btn        = filled lime button (main action)
+   .btn-ghost  = outlined button (secondary action)
+   .btn-block  = full width                                                     */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 22px;
+  border: 0; border-radius: var(--r-pill);
+  background: var(--lime); color: var(--on-lime); font-weight: 600;
+  transition: background .2s, transform .15s;
+}
+.btn:hover    { background: var(--lime-strong); }
+.btn:active   { transform: scale(.97); }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-ghost:hover { background: var(--lime-soft); box-shadow: inset 0 0 0 1px var(--lime-strong); }
+
+.btn-block { width: 100%; }
+
+/* Smaller button for rows of actions, and a red button for destructive actions */
+.btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger); filter: brightness(.92); }
+.danger-text { color: var(--danger); }
+
+/* Round icon-only button */
+.icon-btn {
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--surface); color: var(--ink);
+  display: grid; place-items: center; position: relative;
+}
+
+
+/* 3. FORM INPUTS --------------------------------------------------------------
+   Used on login, register, profile editing and the feed filter.               */
+.field { display: grid; gap: 6px; }
+.field label { font-size: 13px; font-weight: 500; }
+.field-error { color: var(--danger); font-size: 13px; }
+.field-error:empty { display: none; }
+
+.input {
+  width: 100%; height: 50px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--ink); font: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+.input:focus { outline: 0; border-color: var(--lime-strong); box-shadow: 0 0 0 4px var(--lime-soft); }
+.input.invalid { border-color: var(--danger); }
+
+/* Wrapper that lets a button (e.g. the password eye) sit inside an input */
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap .input { padding-right: 56px; }
+
+
+/* 4. AVATAR -------------------------------------------------------------------
+   Circle showing a profile photo, or the user's first initial on lime.        */
+.avatar {
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--lime); color: var(--on-lime);
+  display: grid; place-items: center; overflow: hidden; flex: none;
+  font-size: 14px; font-weight: 600;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-lg  { width: 64px; height: 64px; font-size: 22px; }
+
+
+/* 5. BADGE --------------------------------------------------------------------
+   Small lime counter (e.g. unread notifications).                             */
+.badge {
+  min-width: 18px; height: 18px; padding: 0 5px; margin-left: auto;
+  border-radius: var(--r-pill); background: var(--lime); color: var(--on-lime);
+  display: inline-grid; place-items: center; font-size: 11px; font-weight: 600;
+}
+.badge[hidden] { display: none; }
+
+
+/* 6. UNDERLINE TABS -------------------------------------------------------------
+   "Looking For" / "Found Items" switcher. The active tab gets a lime underline
+   instead of a filled box.                                                    */
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+
+.tab {
+  flex: 1; height: 46px; background: none; color: var(--muted); font-weight: 500;
+  border: 0; border-bottom: 3px solid transparent;
+  margin-bottom: -1px;                       /* underline overlaps the divider */
+  transition: color .2s, border-color .25s var(--ease);
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--lime); }
+
+/* Row holding filter controls under the tabs */
+.feed-tools { display: flex; margin-top: 14px; }
+.feed-tools .input { height: 42px; max-width: 240px; font-size: 14px; }
+
+
+/* 7. POST CARD ----------------------------------------------------------------
+   One lost/found post in the feed. Mobile-specific shrinking is in
+   css/responsive.css.                                                         */
+.post-card {
+  display: grid; gap: 12px; padding: 16px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+
+/* Top row: avatar, author name, location and time, category chip */
+.post-head { display: flex; align-items: center; gap: 12px; }
+.post-meta { display: grid; min-width: 0; line-height: 1.3; }
+.post-meta .where { font-size: 13px; color: var(--lime-ink); }
+.post-head .chip { margin-left: auto; }
+
+/* Item photo, or a plain placeholder with the category icon when no photo */
+.post-media {
+  aspect-ratio: 4 / 3; overflow: hidden;
+  display: grid; place-items: center;
+  border-radius: var(--r-md); background: var(--bg); color: var(--muted);
+}
+.post-media img { width: 100%; height: 100%; object-fit: cover; }
+.post-media svg.lucide { width: 40px; height: 40px; }
+
+.post-title { font-size: 16px; }
+.post-desc  {
+  color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.post-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.post-facts span { display: inline-flex; align-items: center; gap: 6px; }
+.post-facts svg.lucide { width: 15px; height: 15px; }
+
+/* Like / comment / repost / share row */
+.post-actions { display: flex; gap: 22px; padding-top: 4px; color: var(--muted); }
+.post-actions button {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 0; border: 0; background: none; font-size: 14px;
+}
+.post-actions svg.lucide { width: 20px; height: 20px; }
+.post-actions button.is-on { color: var(--danger); }
+.post-actions button.is-on svg { fill: currentColor; }
+
+
+/* 8. STATUS CHIPS ---------------------------------------------------------------
+   Small rounded labels. Colour is chosen by js/status.js.                     */
+.chip {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px;
+  border-radius: var(--r-pill); font-size: 12px; font-weight: 500; white-space: nowrap;
+  background: var(--lime-soft); color: var(--lime-ink);
+}
+.chip.ok    { background: rgba(21, 128, 61, .12);  color: var(--ok); }
+.chip.warn  { background: rgba(180, 83, 9, .12);   color: var(--warn); }
+.chip.muted { background: var(--line);             color: var(--muted); }
+
+
+/* 9. EMPTY STATE ----------------------------------------------------------------
+   Friendly message shown when a list has nothing in it yet.                   */
+.empty {
+  display: grid; gap: 10px; justify-items: center; text-align: center; padding: 40px 24px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.empty .ring {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--lime-soft); color: var(--lime-ink);
+  display: grid; place-items: center;
+}
+.empty p { max-width: 34ch; color: var(--muted); }
+
+
+/* 10. COMPOSER (DESKTOP) --------------------------------------------------------
+   "Create a post" strip at the top of the feed. Hidden on mobile, where the
+   floating + button does the same job.                                        */
+.composer {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+}
+.composer p { flex: 1; color: var(--muted); }
+.composer .btn { height: 40px; padding: 0 16px; font-size: 14px; }
+
+
+/* 11. NAVIGATION LISTS (desktop sidebar and mobile drawer) ----------------------- */
+.nav-list { display: grid; gap: 4px; margin: 20px 0 0; padding: 0; list-style: none; }
+
+.nav-link {
+  display: flex; align-items: center; gap: 14px; width: 100%; height: 48px; padding: 0 14px;
+  border: 1px solid transparent; border-radius: var(--r-pill);
+  background: none; color: var(--ink); text-align: left;
+  transition: background .2s;
+}
+.nav-link:hover { background: var(--surface); }
+.nav-link[aria-current="page"] { background: var(--lime); color: var(--on-lime); font-weight: 600; }
+
+.nav-group   { margin: 14px 0 4px; padding: 0 14px; font-size: 13px; color: var(--muted); }
+.nav-divider { height: 1px; margin: 12px 0; background: var(--line); }
+
+
+/* 12. DARK-MODE SWITCH ----------------------------------------------------------
+   Lives inside the menu row, next to a moon (light mode) or sun (dark mode).  */
+.theme-row .i-sun { display: none; }
+:root[data-theme="dark"] .theme-row .i-sun  { display: inline-flex; }
+:root[data-theme="dark"] .theme-row .i-moon { display: none; }
+
+.switch {
+  position: relative; flex: none; width: 42px; height: 24px; margin-left: auto;
+  border-radius: var(--r-pill); background: var(--line); transition: background .25s;
+}
+.switch::after {                       /* the sliding knob */
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+  transition: transform .25s var(--ease);
+}
+:root[data-theme="dark"] .switch { background: var(--lime); }
+:root[data-theme="dark"] .switch::after { transform: translateX(18px); background: var(--on-lime); }
+
+
+/* 13. DISCOVERY PANEL (desktop right column) ------------------------------------- */
+.panel {
+  display: grid; gap: 8px; margin-bottom: 16px; padding: 16px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.panel p { font-size: 14px; color: var(--muted); }
+
+.mini-list { display: grid; gap: 2px; }
+.mini-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 0; font-size: 14px;
+}
+.mini-row .mini-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-row .mini-meta  { flex: none; color: var(--muted); font-size: 13px; }
+a.mini-row:hover .mini-title { color: var(--lime-ink); }
+
+
+/* 14. MOBILE TOP BAR ------------------------------------------------------------
+   Profile picture (left), logo (centre), search (right). No box or border:
+   it simply sits on the page background.                                      */
+.topbar {
+  display: none;                       /* shown on mobile in responsive.css */
+  position: fixed; z-index: 40; top: 0; left: 0; right: 0;
+  height: var(--top-h); padding: 0 14px;
+  background: var(--bg);
+  align-items: center; justify-content: space-between;
+}
+.topbar .avatar   { width: 38px; height: 38px; }
+.topbar .icon-btn { background: none; }
+
+
+/* 15. MOBILE BOTTOM NAVIGATION ----------------------------------------------------
+   Exactly three buttons: Home, Search, Notifications. Fixed to the bottom.
+   The active item shows its icon inside a lime pill.                          */
+.bottom-nav {
+  display: none;                       /* shown on mobile in responsive.css */
+  position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--glass); border-top: 1px solid var(--line);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.bottom-nav a {
+  position: relative; flex: 1; height: var(--nav-h);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 11px; font-weight: 500; color: var(--muted);
+}
+.bottom-nav a svg.lucide {             /* pill-shaped box around the icon */
+  width: 56px; height: 32px; padding: 4px 16px; border-radius: 16px;
+  transition: background .25s var(--ease), color .25s;
+}
+.bottom-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.bottom-nav a[aria-current="page"] svg.lucide { background: var(--lime); color: var(--on-lime); }
+.bottom-nav .badge { position: absolute; top: 8px; left: calc(50% + 8px); margin: 0; }
+
+
+/* 16. SLIDE-IN DRAWER (mobile) ----------------------------------------------------
+   Opened by tapping the profile picture. Backdrop dims the page behind it.    */
+.backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0, 0, 0, .55);
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed; z-index: 70; top: 0; bottom: 0; left: 0;
+  width: min(84vw, 320px); padding: 16px 14px; overflow-y: auto;
+  background: var(--surface); border-radius: 0 var(--r-lg) var(--r-lg) 0; box-shadow: var(--shadow-lg);
+  transform: translateX(-102%);                  /* parked off-screen */
+  transition: transform .32s var(--ease);
+}
+.drawer.is-open { transform: none; }              /* slides in */
+
+.drawer-top  { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.drawer .icon-btn { background: var(--bg); }
+.drawer-user { display: grid; gap: 2px; margin: 4px 0 8px 4px; }
+.drawer-user .handle { font-size: 13px; color: var(--muted); }
+
+
+/* 17. FLOATING CREATE BUTTON ------------------------------------------------------
+   Visible at the top of a page, hidden while scrolled (see navigation.js).    */
+.fab-wrap {
+  position: fixed; z-index: 45; right: 32px; bottom: 32px;
+  display: grid; justify-items: end; gap: 12px;
+  transition: opacity .25s, transform .25s var(--ease);
+}
+.fab-wrap.is-hidden { opacity: 0; transform: translateY(24px) scale(.8); pointer-events: none; }
+
+.fab {
+  width: 58px; height: 58px; border: 0; border-radius: 50%;
+  background: var(--lime); color: var(--on-lime);
+  display: grid; place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .22);       /* plain shadow, no glow */
+}
+.fab svg.lucide { stroke-width: 2.4; transition: transform .25s var(--ease); }
+.fab[aria-expanded="true"] svg.lucide { transform: rotate(45deg); }   /* + becomes x */
+
+.fab-menu {
+  display: none; order: -1; min-width: 230px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-md); box-shadow: var(--shadow-lg);
+}
+.fab-menu.is-open { display: grid; }
+.fab-menu a { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 12px; border-radius: 12px; }
+.fab-menu a:hover { background: var(--lime-soft); }
+
+/* Invisible layer behind the open menu: tapping it closes the menu */
+.fab-scrim { position: fixed; inset: 0; z-index: 44; display: none; }
+.fab-scrim.is-open { display: block; }
+
+
+/* 18. TOAST MESSAGES ---------------------------------------------------------------
+   Short feedback pop-ups ("Profile updated.").                                */
+.toast-host {
+  position: fixed; z-index: 80; left: 50%; bottom: 90px; transform: translateX(-50%);
+  display: grid; gap: 8px; width: max-content; max-width: 90vw;
+}
+.toast {
+  padding: 12px 18px; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--bg); font-size: 14px;
+  box-shadow: var(--shadow-lg); animation: toast-in .25s var(--ease);
+}
+.toast.error { background: var(--danger); color: #fff; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+
+/* 19. SECTION HEADING ----------------------------------------------------------
+   Title with an action button beside it. Visible on mobile too (unlike
+   .page-head, which is hidden there).                                         */
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.section-head h1 { font-size: 20px; }
+
+
+/* 20. MODAL DIALOGS --------------------------------------------------------------
+   Built by UCLF.ui.modal(): delete confirmations, the status dialog.          */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px;
+  background: rgba(0, 0, 0, .55);
+}
+.modal {
+  display: grid; gap: 14px; width: 100%; max-width: 420px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+  animation: toast-in .25s var(--ease);
+}
+.modal-text { color: var(--muted); }
+.modal-form { display: grid; gap: 12px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+
+/* 21. REPORT FORM ------------------------------------------------------------------
+   The lost / found reporting form (js/post-form.js).                          */
+.form-card { gap: 16px; }
+.form-row { display: grid; gap: 16px; }
+@media (min-width: 640px) { .form-row.two { grid-template-columns: 1fr 1fr; } }
+
+textarea.input { height: auto; min-height: 120px; padding: 12px 14px; resize: vertical; line-height: 1.5; }
+textarea.input.short { min-height: 84px; }
+.field-help { font-size: 12px; color: var(--muted); }
+
+/* Security reminder shown on the found-item form */
+.callout {
+  display: flex; gap: 12px; padding: 12px 14px; border-radius: var(--r-md);
+  background: var(--lime-soft); font-size: 14px;
+}
+.callout svg.lucide { color: var(--lime-ink); }
+
+/* Photo chooser: dashed area that becomes the preview */
+.upload {
+  display: grid; place-items: center; align-content: center; gap: 6px; min-height: 150px; padding: 16px;
+  border: 1.5px dashed var(--line); border-radius: var(--r-md);
+  color: var(--muted); text-align: center; cursor: pointer; overflow: hidden;
+  transition: border-color .2s;
+}
+.upload:hover, .upload:focus-within { border-color: var(--lime-strong); }
+.upload img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; }
+.field .btn-sm { justify-self: start; }
+
+
+/* 22. MY ITEMS LIST ------------------------------------------------------------------
+   Rows on the My Lost Items / My Found Items pages.                           */
+.items-list { display: grid; gap: 12px; }
+
+.item-row {
+  display: grid; grid-template-columns: 96px 1fr; gap: 12px 14px; padding: 12px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.item-thumb {
+  width: 96px; height: 96px; overflow: hidden; display: grid; place-items: center;
+  border-radius: 14px; background: var(--bg); color: var(--muted);
+}
+.item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.item-body { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.item-body h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-line { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.item-line svg.lucide, .item-stats svg.lucide { width: 15px; height: 15px; }
+.item-stats { display: flex; gap: 14px; font-size: 13px; color: var(--muted); }
+.item-stats > span { display: inline-flex; align-items: center; gap: 4px; }
+
+.item-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.item-actions .btn svg.lucide { width: 16px; height: 16px; }
+
+
+/* 23. REPOSTS AND LINK BUTTONS ------------------------------------------------------
+   A repost shows a small header, an optional message, then the original post. */
+.repost-wrap { display: grid; gap: 8px; }
+.repost-head { display: flex; align-items: center; gap: 8px; padding: 0 6px; font-size: 13px; color: var(--muted); }
+.repost-head svg.lucide { width: 16px; height: 16px; }
+.repost-msg { padding: 0 6px; font-size: 14px; overflow-wrap: anywhere; }
+.post-actions button.is-reposted { color: var(--lime-ink); }
+
+/* Text-only button (Undo, Delete comment) */
+.link-btn { margin-left: auto; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 500; color: var(--lime-ink); }
+.link-btn:hover { text-decoration: underline; }
+
+
+/* 24. POST DETAILS PAGE ------------------------------------------------------------- */
+.detail-stack { display: grid; gap: 16px; }
+.post-desc.full { display: block; -webkit-line-clamp: unset; white-space: pre-line; overflow-wrap: anywhere; }
+.pre { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Status history timeline */
+.timeline { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.timeline li { display: flex; align-items: flex-start; gap: 12px; }
+.timeline .dot { flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--lime); }
+.timeline time { font-size: 13px; color: var(--muted); }
+
+
+/* 25. COMMENTS ------------------------------------------------------------------------ */
+.comment-form { display: grid; gap: 10px; }
+.comment-form .btn { justify-self: start; }
+.comment-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.comment { display: flex; gap: 10px; }
+.comment .avatar { width: 34px; height: 34px; font-size: 13px; }
+.comment-body { flex: 1; min-width: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--bg); }
+.comment-head { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.comment-head time { color: var(--muted); }
+.comment-text { overflow-wrap: anywhere; white-space: pre-line; }
+
+
+/* 26. SHARE DIALOG --------------------------------------------------------------------- */
+.share-list { display: grid; gap: 6px; }
+.share-list .nav-link { background: var(--bg); }
+.share-list .nav-link:hover { background: var(--lime-soft); }
+.modal .input[readonly] { height: 44px; font-size: 13px; }
+
+
+/* 27. NOTIFICATIONS ------------------------------------------------------------------
+   The notification page (js/notifications.js). Unread rows are tinted lime. */
+.back-btn { border: 1px solid var(--line); }
+
+.note-list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.note {
+  display: flex; align-items: center; gap: 8px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.note.is-unread { background: var(--lime-soft); border-color: transparent; }
+
+/* The clickable part: icon + text + time. Opens the related post. */
+.note-link { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; color: inherit; }
+.note-icon {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg); color: var(--lime-ink);
+}
+.note.is-unread .note-icon { background: var(--lime); color: var(--on-lime); }
+.note-icon svg.lucide { width: 20px; height: 20px; }
+.note-text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.note-text strong { font-weight: 600; }
+.note-time { font-size: 12px; color: var(--muted); }
+
+/* Small "mark as read" tick on unread rows */
+.note-mark { flex: none; width: 36px; height: 36px; background: var(--surface); border: 1px solid var(--line); }
+.note-mark svg.lucide { width: 18px; height: 18px; }
+
+
+/* 28. SEARCH PAGE ------------------------------------------------------------------------
+   Search box, filter panel and result count (js/search.js). */
+.search-box { position: relative; display: flex; align-items: center; margin-bottom: 12px; }
+.search-box svg.lucide { position: absolute; left: 14px; width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+.search-box .input { padding-left: 44px; border-radius: var(--r-pill); }
+
+.filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.filter-bar .btn svg.lucide { width: 16px; height: 16px; }
+.results-meta { font-size: 13px; color: var(--muted); }
+
+.filter-panel { margin: 12px 0 0; }
+.filter-panel[hidden] { display: none; }
+.filter-grid { display: grid; gap: 12px; }
+@media (min-width: 640px) { .filter-grid { grid-template-columns: 1fr 1fr; } }
+.filter-panel .input { height: 44px; font-size: 14px; }
+
+
+/* 29. PROFILE LINKS, TAGS AND MENTIONS -------------------------------------------------
+   Clicking a person's picture or name opens their profile. */
+.avatar-link { display: inline-flex; flex: none; border-radius: 50%; }
+.user-link { color: inherit; }
+a.user-link:hover { text-decoration: underline; }
+
+/* #tag chips under a post */
+.post-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px;
+  border-radius: var(--r-pill); background: var(--lime-soft); color: var(--lime-ink);
+  font-size: 13px; font-weight: 500; transition: background .2s;
+}
+.tag:hover { background: var(--lime); color: var(--on-lime); }
+
+/* @username inside a comment */
+.mention { color: var(--lime-ink); font-weight: 500; }
+.mention:hover { text-decoration: underline; }
+
+.profile-head.public { grid-template-columns: auto 1fr; }
+
+
+/* 30. REPLIES AND COMMENT LIKES ----------------------------------------------------------
+   Each comment: bubble, then a like / reply row, then an optional reply form
+   and the indented replies. */
+.comment-main { flex: 1; min-width: 0; }
+.comment-actions { display: flex; align-items: center; gap: 16px; margin: 4px 0 0 6px; }
+.comment-actions button {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 0;
+  border: 0; background: none; font-size: 13px; color: var(--muted);
+}
+.comment-actions button:hover { color: var(--ink); }
+.comment-actions button.is-on { color: var(--danger); }
+.comment-actions button.is-on svg { fill: currentColor; }
+.comment-actions svg.lucide { width: 15px; height: 15px; }
+
+.reply-slot:not(:empty) { margin-top: 8px; }
+.replies {
+  display: grid; gap: 12px; margin: 10px 0 0; padding: 0 0 0 12px; list-style: none;
+  border-left: 2px solid var(--line);
+}
+
+
+/* 31. CLAIMS -----------------------------------------------------------------------------
+   Claim cards (js/claims.js) on the claims page and the post page. */
+.status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.claim-list { display: grid; gap: 12px; margin-top: 14px; }
+.claim-card { gap: 12px; margin-bottom: 0; }
+.claim-card.is-highlight { border-color: var(--lime-strong); box-shadow: 0 0 0 3px var(--lime-soft); }
+.claim-item { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted); }
+.claim-item svg.lucide { width: 16px; height: 16px; }
+.claim-text { display: grid; gap: 2px; font-size: 14px; }
+.claim-text p { color: var(--muted); }
+.callout-note { padding: 10px 14px; border-radius: var(--r-md); background: var(--lime-soft); font-size: 14px; }
+
+
+/* 32. REPORT BUTTON ----------------------------------------------------------------------
+   Small flag at the end of a post's action row. */
+.post-actions .action-report { margin-left: auto; }
+.post-actions .action-report:hover { color: var(--danger); }
+
+
+/* 33. BROWSE CHIPS AND SETTINGS ROWS -------------------------------------------------------
+   Category chips on the browse page; switch rows on the settings page. */
+.chip-row { display: flex; gap: 8px; margin-top: 14px; padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip-btn {
+  display: inline-flex; flex: none; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.chip-btn svg.lucide { width: 16px; height: 16px; }
+.chip-btn:hover { color: var(--ink); }
+.chip-btn[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--on-lime); font-weight: 600; }
+.filter-bar .input { width: auto; height: 40px; font-size: 14px; }
+
+.setting-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 4px 0;
+  border: 0; background: none; text-align: left; color: var(--ink);
+}
+.setting-row > span:first-child { display: grid; gap: 2px; }
+.setting-row[aria-checked="true"] .switch { background: var(--lime); }
+.setting-row[aria-checked="true"] .switch::after { transform: translateX(18px); background: var(--on-lime); }
+.activity li.is-unread { border-color: var(--lime-strong); }

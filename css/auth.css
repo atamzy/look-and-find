@@ -1,0 +1,56 @@
+/* ==========================================================================
+   LOOK & FIND  |  css/auth.css
+   --------------------------------------------------------------------------
+   PURPOSE : Layout and styling specific to the login and register pages.
+             (Shared form inputs live in components.css.)
+   ========================================================================== */
+
+/* Page: one column on mobile; hero panel + form side by side on large screens */
+.auth { min-height: 100vh; display: grid; }
+.auth-hero { display: none; }
+.auth-panel { display: grid; align-content: center; justify-items: center; padding: 28px 18px; }
+
+/* The form card */
+.auth-card { display: grid; gap: 18px; width: 100%; max-width: 420px; }
+.auth-card h1 { font-size: 26px; }
+.auth-card .sub { color: var(--muted); }
+.auth-form { display: grid; gap: 14px; }
+
+/* Error banner at the top of a form (e.g. "Incorrect password") */
+.form-alert { padding: 10px 14px; border-radius: 12px; font-size: 14px; background: rgba(220, 38, 38, .1); color: var(--danger); }
+.form-alert:empty { display: none; }
+
+/* Password eye button: sits inside the input on the right.
+   Two icons are stacked; the "is-visible" class swaps which one shows. */
+.pw-toggle {
+  position: absolute; right: 6px; width: 40px; height: 40px;
+  display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: none; color: var(--muted);
+}
+.pw-toggle:hover { color: var(--ink); }
+.pw-toggle svg.lucide { width: 20px; height: 20px; }
+.pw-toggle .eye-off { display: none; }
+.pw-toggle.is-visible .eye-on  { display: none; }
+.pw-toggle.is-visible .eye-off { display: inline-flex; }
+
+/* Profile picture chooser on the register form */
+.avatar-pick { display: flex; align-items: center; gap: 14px; }
+.avatar-pick .btn { cursor: pointer; }
+
+/* Small helper text boxes and links */
+.hint { padding: 10px 14px; border-radius: 12px; font-size: 13px; color: var(--muted); background: var(--lime-soft); }
+.switch-auth { text-align: center; color: var(--muted); }
+.switch-auth a { color: var(--lime-ink); font-weight: 600; }
+
+/* Large screens: lime hero panel on the left */
+@media (min-width: 900px) {
+  .auth { grid-template-columns: 1.05fr 1fr; }
+  .auth-hero {
+    display: grid; align-content: center; gap: 16px; padding: 64px;
+    background: var(--lime); color: var(--on-lime);
+  }
+  .auth-hero h2 { max-width: 14ch; font-size: 40px; line-height: 1.1; letter-spacing: -.03em; }
+  .auth-hero p  { max-width: 36ch; font-size: 17px; opacity: .85; }
+  .auth-hero .logo { color: var(--on-lime); }
+  .auth-hero .logo-mark { background: var(--on-lime); color: var(--lime); }
+}

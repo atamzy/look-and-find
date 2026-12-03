@@ -1,0 +1,111 @@
+/* ==========================================================================
+   LOOK & FIND  |  css/dashboard.css
+   --------------------------------------------------------------------------
+   PURPOSE : Profile page and the administrator area.
+   ========================================================================== */
+
+#profile-root { display: grid; gap: 16px; }
+
+/* Header card: picture, name, edit button */
+.profile-head { grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
+.profile-head p { color: var(--muted); }
+
+/* Email / joined date list */
+.details { display: grid; gap: 12px; margin: 0; }
+.details dt { font-size: 13px; color: var(--muted); }
+.details dd { margin: 0; }
+
+/* Three number tiles: posts, lost reports, found reports */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat {
+  display: grid; gap: 2px; padding: 14px; text-align: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.stat strong { font-size: 24px; font-weight: 600; color: var(--lime-ink); }
+.stat span   { font-size: 12px; color: var(--muted); }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.section-title { margin-top: 8px; }
+.edit-form { gap: 14px; }
+
+/* Recent activity list */
+.activity { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.activity li {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.activity time { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+/* On very small phones, the Edit button drops onto its own row */
+@media (max-width: 520px) {
+  .profile-head { grid-template-columns: auto 1fr; }
+  .profile-head .btn { grid-column: 1 / -1; }
+}
+
+
+/* ==========================================================================
+   ADMINISTRATOR AREA  (pages in /admin, built by js/admin.js)
+   ========================================================================== */
+
+/* Header: logo, navigation, tools. Sticks to the top while scrolling. */
+.admin-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--glass); border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.admin-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+.admin-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.admin-nav a {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px;
+  border-radius: var(--r-pill); color: var(--muted); font-weight: 500; white-space: nowrap;
+}
+.admin-nav a svg.lucide { width: 18px; height: 18px; }
+.admin-nav a:hover { color: var(--ink); background: var(--surface); }
+.admin-nav a[aria-current="page"] { background: var(--lime); color: var(--on-lime); font-weight: 600; }
+.admin-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.admin-tools .icon-btn { border: 1px solid var(--line); }
+.admin-tools .btn svg.lucide { width: 16px; height: 16px; }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun  { display: inline-flex; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+/* Page body */
+.admin-main { display: grid; gap: 18px; max-width: 1100px; margin: 0 auto; padding: 20px 16px 64px; }
+#admin-root { display: grid; gap: 18px; }
+.admin-stack { display: grid; gap: 16px; }
+.admin-cols { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 900px) { .admin-cols { grid-template-columns: 1fr 1fr; } }
+
+/* Statistic cards */
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 760px) { .stat-grid { grid-template-columns: repeat(3, 1fr); } }
+.stat-card { display: grid; gap: 4px; margin: 0; transition: border-color .2s; }
+.stat-card:hover { border-color: var(--lime-strong); }
+.stat-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 12px; background: var(--lime-soft); color: var(--lime-ink); }
+.stat-card .num { font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.stat-card .label { font-size: 13px; color: var(--muted); }
+
+/* Status monitor bars */
+.bar-row { display: grid; grid-template-columns: 120px 1fr 28px; align-items: center; gap: 10px; font-size: 13px; }
+.bar { height: 8px; overflow: hidden; border-radius: var(--r-pill); background: var(--line); }
+.bar > span { display: block; height: 100%; border-radius: var(--r-pill); background: var(--lime); }
+.bar-row strong { text-align: right; }
+
+/* Recent activity */
+.activity-feed { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.activity-feed li { display: flex; align-items: center; gap: 12px; }
+
+/* Tables */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filters .input { height: 42px; max-width: 240px; font-size: 14px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+table.data { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px; }
+table.data th, table.data td { padding: 12px 14px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+table.data th { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover { background: var(--bg); }
+.cell-user { display: flex; align-items: center; gap: 10px; }
+.cell-user .avatar { width: 34px; height: 34px; font-size: 13px; }
+.cell-user-text { display: grid; line-height: 1.3; }
+.muted-text { font-size: 13px; color: var(--muted); }
+.cell-actions { display: inline-flex; gap: 6px; }

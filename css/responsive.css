@@ -1,0 +1,81 @@
+/* ==========================================================================
+   LOOK & FIND  |  css/responsive.css
+   --------------------------------------------------------------------------
+   PURPOSE : Separate layouts for mobile, tablet and desktop.
+             Desktop is the default (see style.css); this file overrides it.
+   BREAKPOINTS:
+     Mobile  : up to 767px      - top bar, bottom nav, drawer, compact cards
+     Tablet  : 768px - 1099px   - icon-only sidebar + feed
+     Desktop : 1100px and up    - full three-column layout
+   ========================================================================== */
+
+
+/* MOBILE ---------------------------------------------------------------------- */
+@media (max-width: 767px) {
+
+  /* Single column; hide the desktop sidebar and discovery panel */
+  .app-shell { display: block; padding: 0 14px; }
+  .col-left,
+  .col-right { display: none; }
+
+  /* Reserve room for the fixed top bar and bottom navigation */
+  .col-center { padding: calc(var(--top-h) + 4px) 0 calc(var(--nav-h) + 96px); }
+
+  /* Show the mobile-only navigation pieces */
+  .topbar     { display: flex; }
+  .bottom-nav { display: flex; }
+
+  /* Mobile has no page title row or composer strip (the + button covers it) */
+  .page-head,
+  .composer { display: none; }
+
+  /* Keep the floating + button above the bottom nav */
+  .fab-wrap   { right: 18px; bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom)); }
+  .toast-host { bottom: calc(var(--nav-h) + 24px); }
+
+  /* Slightly smaller post cards on mobile only */
+  .feed { gap: 12px; margin-top: 12px; }
+  .post-card {
+    gap: 10px; padding: 12px;
+    border-radius: 20px;
+  }
+  .post-head { gap: 10px; }
+  .post-head .avatar { width: 34px; height: 34px; font-size: 13px; }
+  .post-meta h3 { font-size: 14px; }
+  .post-meta .where { font-size: 12px; }
+  .post-media { aspect-ratio: 16 / 10; border-radius: 14px; }
+  .post-title { font-size: 15px; }
+  .post-desc  { font-size: 14px; }
+  .post-facts { font-size: 12px; }
+  .post-actions { gap: 18px; }
+
+  /* My Items rows: smaller photo, evenly spaced action buttons */
+  .item-row   { grid-template-columns: 80px 1fr; padding: 10px; }
+  .item-thumb { width: 80px; height: 80px; }
+  .item-actions .btn { flex: 1 1 calc(50% - 8px); padding: 0 10px; }
+}
+
+
+/* TABLET ---------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1099px) {
+
+  /* Narrow icon rail on the left, feed on the right */
+  .app-shell { grid-template-columns: 76px minmax(0, 640px); gap: 20px; }
+  .col-right { display: none; }
+
+  /* Hide text labels so only icons remain in the rail */
+  .col-left .logo-text,
+  .col-left .label,
+  .col-left .nav-group,
+  .col-left .switch,
+  .col-left .badge { display: none; }
+  .col-left .nav-link { justify-content: center; height: 48px; padding: 0; }
+}
+
+
+/* TABLET AND DESKTOP ---------------------------------------------------------- */
+@media (min-width: 768px) {
+  /* The slide-in drawer is a mobile-only feature */
+  .drawer,
+  .backdrop { display: none; }
+}
